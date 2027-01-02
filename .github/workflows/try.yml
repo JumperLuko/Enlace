@@ -1,0 +1,16 @@
+name: Try
+on: {push: {branches: ['try-11']}}
+permissions: {contents: write}
+jobs:
+  packages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: sudo apt-get -q update && sudo apt-get -yq install podman libarchive-tools zstd rpm xxd
+      - run: ELO_AS=2.4.99 packaging/build.sh
+      - run: |
+          mkdir out && cp dist/*.x86_64.rpm out/ && cd out && git init -q -b try-11-pkg && git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q -m "To try on a PC, not signed: $GITHUB_SHA"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "${{ github.token }}" | base64 -w0)" push -qf "https://github.com/$GITHUB_REPOSITORY" try-11-pkg

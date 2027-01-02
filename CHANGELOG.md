@@ -2,7 +2,7 @@
 
 What each version of Enlace changes.
 
-## 2.5.0
+## 2.4.99
 
 - Enlace [looks as your desktop](README.md#how-it-looks): light when it is light and dark when it is dark, with its accent colour in the buttons and switches, and it changes while it is open. **Who has the desktop in the light sees Enlace in the light after this update.** To keep it dark: Settings, General, Look.
 - It has two manners, the one of the programs of GNOME and the one of Plasma, with the colours of the theme of Plasma, straighter corners and the buttons in its order. Enlace picks the one of your desktop, or you do, in the same place.
